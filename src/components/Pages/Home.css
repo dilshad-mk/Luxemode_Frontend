@@ -1,0 +1,11 @@
+
+
+.right_banner{
+    background-image: url("/benner_home.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    overflow-x: hidden;
+    height: 400px;
+    
+}
