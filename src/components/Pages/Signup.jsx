@@ -46,7 +46,7 @@ function Signup() {
     }
     setError("");
     console.log("login successfull");
-    
+
     // navigates to product page 
      navigate('/product')
   };
@@ -61,7 +61,7 @@ function Signup() {
        <h1 className="text-[white] text-5xl font-semibold">LUXEMODE</h1>
       <p className="text-[white] mt-3 text-2xl">Join our exclusive fashion community</p></div>
     </div>
-      <div className="flex flex-col flex-1 px-40  justify-center mt-40 md:mt-10">
+      <div className="flex flex-col flex-1 md:px-40 px-10 justify-center mt-40 md:mt-10">
         <div className="mb-10">
           <h1 className="text-3xl font-semibold">Create Account</h1>
           <p className="  text-[14px]">Join us and start shopping</p>

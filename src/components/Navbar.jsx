@@ -29,7 +29,7 @@ const tosignuppage=()=>{
       <div className="navigation hidden md:block">
         <ul className="flex gap-5">
           <li className="text-[15px] font-semibold text-[#6c6d6e] cursor-pointer hover:text-black ease-in duration-300"><NavLink to="/">Home</NavLink></li>
-          <li className="text-[15px] font-semibold text-[#6c6d6e] cursor-pointer hover:text-black ease-in duration-300">Shop</li>
+          <li className="text-[15px] font-semibold text-[#6c6d6e] cursor-pointer hover:text-black ease-in duration-300" onClick={tosignuppage}>Shop</li>
           <a href="#category">
           <li className="text-[15px] font-semibold text-[#6c6d6e] cursor-pointer hover:text-black ease-in duration-300">Categories</li>
 
@@ -65,16 +65,16 @@ const tosignuppage=()=>{
       {isOpen && (
         <div className="absolute top-full left-0 w-full bg-white shadow-md md:hidden">
           <ul className="flex flex-col gap-4 p-6">
-            <li className="text-[15px] font-semibold text-[#6c6d6e] cursor-pointer hover:text-black">Home</li>
-            <li className="text-[15px] font-semibold text-[#6c6d6e] cursor-pointer hover:text-black">Shop</li>
+            <li className="text-[15px] font-semibold text-[#6c6d6e] cursor-pointer hover:text-black"><NavLink to="/">Home</NavLink></li>
+            <li className="text-[15px] font-semibold text-[#6c6d6e] cursor-pointer hover:text-black" onClick={tosignuppage}>Shop</li>
             <a href="#category">         <li className="text-[15px] font-semibold text-[#6c6d6e] cursor-pointer hover:text-black">Categories</li></a>
-            <li className="text-[15px] font-semibold text-[#6c6d6e] cursor-pointer hover:text-black">About</li>
-            <li className="text-[15px] font-semibold text-[#6c6d6e] cursor-pointer hover:text-black">Contact</li>
+            <li className="text-[15px] font-semibold text-[#6c6d6e] cursor-pointer hover:text-black"><NavLink to='/about'>About</NavLink></li>
+            <li className="text-[15px] font-semibold text-[#6c6d6e] cursor-pointer hover:text-black"><NavLink to='/contact'>Contact</NavLink></li>
 
             {/* sign up and login btn */}
             <div className="flex gap-3 mt-4">
               <button className="px-3 py-1 border rounded-md font-semibold text-[13px] cursor-pointer hover:bg-[#d5d5d5] hover:text-white">Login</button>
-              <button className="px-3 py-1 bg-black text-white rounded-md font-semibold text-[13px] cursor-pointer hover:bg-[#d5d5d5] hover:text-white">Sign Up</button>
+              <button className="px-3 py-1 bg-black text-white rounded-md font-semibold text-[13px] cursor-pointer hover:bg-[#d5d5d5] hover:text-white" onClick={tosignuppage}>Sign Up</button>
             </div>
 
             {/* Cart icon */}
