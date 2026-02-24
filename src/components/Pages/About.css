@@ -1,0 +1,13 @@
+.story_banner{
+    background-image: url("/benner_home.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+.shop_banner{
+    background-image: url("/about-shop.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+}

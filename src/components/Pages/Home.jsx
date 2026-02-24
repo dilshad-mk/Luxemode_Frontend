@@ -1,15 +1,22 @@
 import React, { useEffect, useState } from 'react'
 import "./Home.css"
 import axios from 'axios';
-import { data } from 'autoprefixer';
 import Footer from '../Footer';
+import { useNavigate } from 'react-router-dom';
+import Signup from './Signup';
 
 function Home() {
+    //  Signup navigatio 
+        const navigate = useNavigate();
+        const gotosignup =()=>{
+          navigate("/signup")
+        }
+
     // offerproduct   fething
     const [offerproduct , setOfferproduct]=useState([{}]);
     useEffect(()=>{
         axios
-        .get("https://luxemode-backend.onrender.com/Offer_product").then((res)=>{
+        .get("https://luxemode-api.onrender.com/Offer_product").then((res)=>{
             setOfferproduct(res.data);
         })
         .catch((error)=>{
@@ -21,7 +28,7 @@ function Home() {
      const [categories , setCategories]=useState([{}]);
     useEffect(()=>{
         axios
-        .get("https://luxemode-backend.onrender.com/categories").then((res)=>{
+        .get("https://luxemode-api.onrender.com/categories").then((res)=>{
             setCategories(res.data);
         })
         .catch((error)=>{
@@ -31,18 +38,20 @@ function Home() {
   return (
   <>
   {/* banner  */}
-  <div className='flex w-full min-h-screen pb-[5%] pt-37.5 px-[10%] bg-[#f7f9fa] gap-20 flex-wrap'>
+  <div className='flex w-full min-h-screen pb-[5%] pt-37.5 px-[10%] bg-linear-to-br from-white via-slate-50 to-slate-200 gap-20 flex-wrap'>
         <div className="left_banner flex-1 min-w-62.5 flex flex-col self-center overflow-hidden">
             <p className='py-1.75 px-2 bg-[#dedfe3] rounded-2xl w-40 text-center'>Limited Time Offer</p>
             <h4 className='text-[55px] overflow-hidden font-semibold leading-15'>Summer Collection <br /> 50% OFF</h4>
             <p className=''>Discover the latest trends in fashion. Elevate your style <br />with our premium collection of clothing and accessories.</p>
             <div className="flex gap-5">
-                <button className='py-2 px-5 rounded-xl mt-3.75 bg-[black] border  text-[white] hover:bg-[#ffffff00] hover:text-[black] cursor-pointer text-[12px] duration-300'>Shop Now</button>
-                <button className='py-2 px-5 rounded-xl mt-3.75 bg-[#a19b9b00] border text-[#000000] hover:bg-[#000000] hover:text-[white] cursor-pointer text-[12px] duration-300'>Explore Collection</button>
+                <button className='py-2 px-5 rounded-xl mt-3.75 bg-[black] border  text-[white] hover:bg-[#ffffff00] hover:text-[black] cursor-pointer text-[12px] duration-300' onClick={gotosignup}>Shop Now</button>
+                <button className='py-2 px-5 rounded-xl mt-3.75 bg-[#a19b9b00] border text-[#000000] hover:bg-[#000000] hover:text-[white] cursor-pointer text-[12px] duration-300' onClick={gotosignup}>Explore Collection</button>
             </div>
         </div>
         <div className='right_banner flex-1 min-w-62.5 rounded-2xl'></div>
     </div>
+
+
 
     {/* Offer section (below banner section/div ) */}
     <section className='flex flex-col justify-center py-15 px-[10%] gap-15'>
@@ -92,6 +101,7 @@ function Home() {
                      opacity-0 translate-y-5
                      transition duration-300 z-20
                      group-hover:opacity-100 group-hover:translate-y-0"
+                     onClick={gotosignup}
         >
           Add to Cart
         </button>
@@ -125,9 +135,10 @@ function Home() {
 </div>
     </section>
 
-    {/* shop by caegory section */}
 
-        <section className='flex flex-col justify-center py-15 px-[10%] gap-15 bg-[#f7f9fa]' id='category'>
+
+    {/* shop by caegory section */}
+        <section className='flex flex-col justify-center py-15 px-[10%] gap-15 bg-linear-to-br from-white via-slate-50 to-slate-200' id='category'>
             {/* text part (headding etc) */}
         <div className="flex flex-col justify-center items-center gap-6">
             <h2 className='text-4xl font-semibold'>Shop by Category</h2>
@@ -165,7 +176,8 @@ function Home() {
         {category_data.items} Items
       </p>
 
-      <button className="flex items-center gap-2 text-sm font-medium translate-y-4 group-hover:translate-y-0 transition duration-300 delay-150 cursor-pointer">
+      <button className="flex items-center gap-2 text-sm font-medium translate-y-4 group-hover:translate-y-0 transition duration-300 delay-150 cursor-pointer"
+      onClick={gotosignup}>
         Shop Now
         <i className="bi bi-arrow-right transition-transform duration-300 group-hover:translate-x-1"></i>
       </button>
