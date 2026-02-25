@@ -78,7 +78,7 @@ const tologinpage =()=>{
 
             {/* sign up and login btn */}
             <div className="flex gap-3 mt-4">
-              <button className="px-3 py-1 border rounded-md font-semibold text-[13px] cursor-pointer hover:bg-[#d5d5d5] hover:text-white">Login</button>
+              <button className="px-3 py-1 border rounded-md font-semibold text-[13px] cursor-pointer hover:bg-[#d5d5d5] hover:text-white" onClick={tologinpage}>Login</button>
               <button className="px-3 py-1 bg-black text-white rounded-md font-semibold text-[13px] cursor-pointer hover:bg-[#d5d5d5] hover:text-white" onClick={tosignuppage}>Sign Up</button>
             </div>
 
