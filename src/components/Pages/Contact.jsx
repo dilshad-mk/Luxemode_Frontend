@@ -107,7 +107,7 @@ function Contact() {
               </label>
               <input
                 type="text"
-                placeholder="John Doe"
+                placeholder="Your name"
                 className="w-full bg-gray-100 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-black"
               />
             </div>

@@ -8,15 +8,18 @@ import About from './components/Pages/About'
 import Contact from './components/Pages/Contact'
 import Signup from './components/Pages/Signup'
 import Product_page from './components/Pages/Product_page'
+import Login from './components/Pages/Login'
 function App() {
   
   return (
     <>
  <Router>
+ 
    
 
   <Routes>
     <Route path='/signup' element={<Signup/>}/>
+    <Route path='/login' element={<Login/>}/>
     <Route path='/' element={<><Home/> <Navbar/></>}/>
     <Route path='/about' element={<><About/> <Navbar/></>}/>
     <Route path='/contact' element={<><Contact/> <Navbar/></>}/>

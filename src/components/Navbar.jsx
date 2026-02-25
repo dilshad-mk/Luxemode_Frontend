@@ -10,6 +10,11 @@ const tosignuppage=()=>{
   navigate('/signup')
 }
 
+// login page navigation 
+const tologinpage =()=>{
+  navigate('/login')
+}
+
   const [isOpen, setIsOpen] = useState(false)
   return (
     <nav className="flex justify-between items-center px-12 py-3 shadow-xl fixed top-0 left-0 w-full bg-[white] z-50">
@@ -44,7 +49,7 @@ const tosignuppage=()=>{
         {/* Login and
          Sign Up */}
         <div className="flex gap-3">
-          <button className="px-3 py-1 border rounded-md font-semibold text-[13px] cursor-pointer hover:bg-[#d5d5d5] hover:text-white duration-300 ease-in-out">
+          <button className="px-3 py-1 border rounded-md font-semibold text-[13px] cursor-pointer hover:bg-[#d5d5d5] hover:text-white duration-300 ease-in-out" onClick={tologinpage}>
             Login
           </button>
           <button className="px-3 py-1 bg-black text-white rounded-md font-semibold text-[13px] cursor-pointer hover:bg-[#d5d5d5] hover:text-white duration-300 ease-in-out" onClick={tosignuppage}>
@@ -54,7 +59,7 @@ const tosignuppage=()=>{
 
         {/* Cart  icon*/}
         <div className="relative">
-          <i className="bi bi-cart text-2xl cursor-pointer mr-1"></i>
+          <i className="bi bi-cart text-2xl cursor-pointer mr-1" onClick={tosignuppage}></i>
           <div className="absolute -top-[-3px] right-0.5 w-4 h-4 bg-black rounded-full text-white text-[10px] flex items-center justify-center">
             0
           </div>
