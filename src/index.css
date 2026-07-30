@@ -2,3 +2,7 @@
 html {
   scroll-behavior: smooth;
 }
+
+@theme{
+  --breakpoint-mobile: 880px;
+}

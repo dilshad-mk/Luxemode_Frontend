@@ -16,7 +16,7 @@ function Home() {
     const [offerproduct , setOfferproduct]=useState([{}]);
     useEffect(()=>{
         axios
-        .get("https://luxemode-api.onrender.com/Offer_product").then((res)=>{
+        .get("https://luxemode-backend-346f.onrender.com/Offer_product").then((res)=>{
             setOfferproduct(res.data);
         })
         .catch((error)=>{
@@ -28,7 +28,7 @@ function Home() {
      const [categories , setCategories]=useState([{}]);
     useEffect(()=>{
         axios
-        .get("https://luxemode-api.onrender.com/categories").then((res)=>{
+        .get("https://luxemode-backend-346f.onrender.com/categories").then((res)=>{
             setCategories(res.data);
         })
         .catch((error)=>{

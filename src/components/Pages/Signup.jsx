@@ -63,7 +63,7 @@ function Signup() {
     // post sign up user data to api 
   try{
    const res= await axios.post(
-      "https://luxemode-api.onrender.com/signup_users"
+      "https://luxemode-backend-346f.onrender.com/signup_users"
       ,userData);
      alert("signup successful");
    

@@ -1,9 +1,19 @@
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState , useRef} from "react";
 import { useNavigate } from "react-router-dom";
+
 
 function Product_page() {
   const navigate = useNavigate();
+
+
+      //  search focus
+      const searchinpt = useRef(null);
+         
+            //  handleFocuse 
+           useEffect(()=>{
+            searchinpt.current.focus()
+           })
 
   // profile
   const [profileClick, setProfileClick] = useState(false);
@@ -30,16 +40,16 @@ function Product_page() {
     const fetchProducts = async () => {
       try {
         const men = await axios.get(
-          "https://luxemode-api.onrender.com/products_category_men"
+          "https://luxemode-backend-346f.onrender.com/products_category_men"
         );
         const women = await axios.get(
-          "https://luxemode-api.onrender.com/products_category_women"
+          "https://luxemode-backend-346f.onrender.com/products_category_women"
         );
         const shoes = await axios.get(
-          "https://luxemode-api.onrender.com/products_category_shoe"
+          "https://luxemode-backend-346f.onrender.com/products_category_shoe"
         );
         const accessories = await axios.get(
-          "https://luxemode-api.onrender.com/products_category_accessories"
+          "https://luxemode-backend-346f.onrender.com/products_category_accessories"
         );
 
         // Add category field manually
@@ -140,7 +150,7 @@ setWishCount(wishCount+1);
         </div>
 
         {/* Desktop Categories */}
-        <div className="hidden md:flex">
+        <div className="hidden mobile:flex">
           <ul className="flex gap-10 font-semibold text-sm">
             <li
               onClick={() => setCategory("all")}
@@ -186,22 +196,27 @@ setWishCount(wishCount+1);
         </div>
 
         {/* Cart & Wishlist */}
-        <div className="flex gap-8">
-       <div>
-           <i className="bi bi-cart text-xl cursor-pointer relative"></i>
+        <div className="flex gap-8 justify-center items-center">
+       <div className=" hidden mobile:flex">
+           <i className="bi bi-cart text-xl cursor-pointer relative">
           {cartCount >0 && (
-             <div className="absolute bg-[black] w-3 h-3 text-[white] text-center rounded-full flex items-center justify-center top-5 right-22"><p className=" text-[10px] font-semibold">{cartCount}</p>
+             <div className="absolute bg-[black] w-3 h-3 text-[white] text-center rounded-full flex items-center justify-center top-1 right-[-3px]"><p className=" text-[10px] font-semibold">{cartCount}</p>
            </div>
           )}
+          </i>
        </div>
          
-           <div>
-             <i className="bi bi-heart text-xl cursor-pointer relative"></i>
+           <div className=" hidden mobile:flex">
+             <i className="bi bi-heart text-xl cursor-pointer relative">
            {wishCount > 0 && (
-            <div className="absolute bg-[black] w-3 h-3 text-[white] text-center rounded-full flex items-center justify-center top-5 right-9"><p className=" text-[10px] font-semibold">{wishCount}</p></div>
+            <div className="absolute bg-[black] w-3 h-3 text-[white] text-center rounded-full flex items-center justify-center top-0 right-[-3px]"><p className=" text-[10px] font-semibold">{wishCount}</p></div>
            )}
+            </i>
 
            </div>
+       {/* product search  */}
+        <input  type="search" placeholder="Search" ref={searchinpt}  className="border rounded-2xl border-[#aba3a3b7] p-1 px-2 text-[12px] " />
+            
         </div>
       </nav>
 
@@ -216,6 +231,25 @@ setWishCount(wishCount+1);
               Accessories
             </li>
           </ul>
+          {/* cart  */}
+      <div className="flex flex-col gap-8 items-center">
+             <div className="">
+           <i className="bi bi-cart text-xl cursor-pointer relative"></i>
+          {cartCount >0 && (
+             <div className="absolute bg-[black] w-3 h-3 text-[white] text-center rounded-full flex items-center justify-center top-5 right-22"><p className=" text-[10px] font-semibold">{cartCount}</p>
+           </div>
+          )}
+       </div>
+          
+            <div className="">
+             <i className="bi bi-heart text-xl cursor-pointer relative"></i>
+           {wishCount > 0 && (
+            <div className="absolute bg-[black] w-3 h-3 text-[white] text-center rounded-full flex items-center justify-center top-5 right-9"><p className=" text-[10px] font-semibold">{wishCount}</p></div>
+           )}
+
+           </div>
+      </div>
+
         </div>
       )}
 
@@ -272,6 +306,7 @@ setWishCount(wishCount+1);
           ))}
         </div>
       </section>
+    
     </div>
   );
 }
